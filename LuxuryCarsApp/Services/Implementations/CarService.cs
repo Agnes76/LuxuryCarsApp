@@ -66,7 +66,7 @@ namespace LuxuryCarsApp.Services.Implementations
             var htpClient = _httpService.CreateClient();
             var url = $"api/Car{id}";
 
-            var req = new HttpRequestMessage(HttpMethod.Delete, url);
+            var req = new HttpRequestMessage(HttpMethod.Delete, $"https://luxurycarsapi-e5ddc6fzbxghg9h5.uaenorth-01.azurewebsites.net/api/Carhttps://luxurycarsapi-e5ddc6fzbxghg9h5.uaenorth-01.azurewebsites.net/api/Car/{id}");
 
             var httpResponse = await htpClient.SendAsync(req);
             var stringRes = await httpResponse.Content.ReadAsStringAsync();
@@ -127,7 +127,7 @@ namespace LuxuryCarsApp.Services.Implementations
         public async Task<CarViewModel> UpdateCarForm(int id, CarFormViewModel reqModel)
         {
             var htpClient = _httpService.CreateClient();
-            var url = $"api/Car{id}";
+            var url = $"api/Car/{id}";
 
             // Build multipart form instead of JSON
             var formData = new MultipartFormDataContent();
@@ -147,7 +147,7 @@ namespace LuxuryCarsApp.Services.Implementations
                 formData.Add(fileContent, "File", reqModel.Image.FileName);
             }
 
-            var req = new HttpRequestMessage(HttpMethod.Put, url)
+            var req = new HttpRequestMessage(HttpMethod.Put, $"https://luxurycarsapi-e5ddc6fzbxghg9h5.uaenorth-01.azurewebsites.net/api/Car/{id}")
             {
                 Content = formData
             };
@@ -155,6 +155,36 @@ namespace LuxuryCarsApp.Services.Implementations
             var httpResponse = await htpClient.SendAsync(req);
             var stringRes = await httpResponse.Content.ReadAsStringAsync();
             var result = JsonConvert.DeserializeObject<CarViewModel>(stringRes);
+            return result;
+        }
+
+        public async Task<List<CarViewModel>> GetRecentCars()
+        {
+            var result = new List<CarViewModel>(3);
+            var carResponse = new List<Car>();
+            var url = "api/Car";
+
+            carResponse = await _httpService.Get<List<Car>>(url);
+
+            if (result == null)
+            {
+                return [];
+            }
+
+            foreach (var item in carResponse)
+            {
+                var carView = new CarViewModel()
+                {
+                    Id = item.Id,
+                    Make = item.Make,
+                    CarModel = item.Model,
+                    ImageUrl = item.ImageUrl,
+                    Year = item.Year,
+                    Price = item.Price,
+                    Description = item.Description
+                };
+                result.Add(carView);
+            }
             return result;
         }
     }

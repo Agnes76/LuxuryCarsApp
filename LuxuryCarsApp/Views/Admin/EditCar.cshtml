@@ -1,23 +1,23 @@
 ﻿@model CarFormViewModel
 @{
-    ViewData["Title"] = Model.Id.HasValue ? "Edit Vehicle" : "Add Car";
+    ViewData["Title"] =  "Edit Car";
     bool showSuccess = TempData["SuccessMessage"] != null;
 }
 
 <div class="la-admin-header la-admin-header--simple">
     <a class="la-back-arrow" asp-controller="Admin" asp-action="Vehicles">&lsaquo;</a>
     <div>
-        <h1>@(Model.Id.HasValue ? "Edit Vehicle" : "Add New Car")</h1>
-        <p>Fill in the details to @(Model.Id.HasValue ? "update this" : "add a") listing</p>
+        <h1>"Edit Vehicle" </h1>
+        <p>Fill in the details to update this listing</p>
     </div>
 </div>
 
 @* Hide form on success *@
 @if (!showSuccess)
 {
-    <form asp-controller="Admin" asp-action="AddCar" method="post" class="la-admin-form" enctype="multipart/form-data">
+    <form asp-controller="Admin" asp-action="Edit" method="post" class="la-admin-form" enctype="multipart/form-data">
         @Html.AntiForgeryToken()
-        <input type="hidden" asp-for="Id" />
+        <input asp-for="Id" />
 
         <div class="la-admin-panel">
             <h3 class="la-admin-panel__title">&#128663; Vehicle Information</h3>

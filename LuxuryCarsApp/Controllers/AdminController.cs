@@ -120,7 +120,7 @@ namespace LuxuryCarsApp.Controllers
                 ImageUrl = car.ImageUrl
             };
 
-            return View("AddCar", form);
+            return View(form);
         }
 
         // POST: AdminController1/Edit/5
