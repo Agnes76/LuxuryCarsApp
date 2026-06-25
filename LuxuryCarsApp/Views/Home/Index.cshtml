@@ -1,0 +1,51 @@
+﻿@model List<CarViewModel>
+@{
+    // Layout = "_AdminLayout";
+    ViewData["Title"] = "Cars";
+}
+
+@* <div class="la-admin-header">
+    <div>
+        <h1>Vehicles</h1>
+        <p>Manage your inventory listings</p>
+    </div>
+    <a class="la-btn la-btn--primary" asp-controller="Admin" asp-action="AddVehicle">&#43; Add Vehicle</a>
+</div> *@
+
+<section class="la-section">
+    <div class="la-container">
+        <div class="la-section__head">
+            <div>
+                <span class="la-eyebrow">FEATURED COLLECTION</span>
+                <h2 class="la-section__title">Curated for the Discerning</h2>
+            </div>
+            <a class="la-link-arrow" asp-controller="Home" asp-action="GetAllCars">View All Vehicles &rarr;</a>
+        </div>
+
+        <div class="la-vehicle-grid">
+            @foreach (var car in Model)
+            {
+                <div class="la-vehicle-card">
+                    <div class="la-vehicle-card__image" style="background-image:url('@car.ImageUrl')">
+                        <span class="la-pill la-pill--available">@(car.IsAvailable ? "Available" : "Sold")</span>
+                        <button class="la-heart" aria-label="Save vehicle">&#9825;</button>
+                    </div>
+                    <div class="la-vehicle-card__body">
+                        <div class="la-vehicle-card__meta">@car.Make.ToUpper() &middot; @car.Year</div>
+                        <h3 class="la-vehicle-card__name">@car.DisplayName</h3>
+                        <div class="la-vehicle-card__price">@car.FormattedPrice</div>
+
+                        <div class="la-vehicle-card__specs">
+                            <span class="la-spec">&#128338; @car.FormattedMileage</span>
+                            <span class="la-spec">&#9981; @car.FuelType</span>
+                            <span class="la-spec">&#9881; @car.Transmission</span>
+                        </div>
+
+                        <a class="la-btn la-btn--primary la-btn--block" asp-controller="Home" asp-action="Details" asp-route-id="@car.Id">View Details</a>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+

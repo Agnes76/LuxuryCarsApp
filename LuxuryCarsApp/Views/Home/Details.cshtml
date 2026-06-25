@@ -1,0 +1,105 @@
+﻿@* @model CarViewModel
+@{
+    ViewData["Title"] = Model.DisplayName;
+}
+
+<section class="la-section">
+    <div class="la-container la-detail">
+        <div class="la-detail__image" style="background-image:url('@Model.FullImageUrl')"></div>
+        <div class="la-detail__info">
+            <span class="la-pill la-pill--available">@(Model.IsAvailable ? "Available" : "Sold")</span>
+            <div class="la-vehicle-card__meta">@Model.Make.ToUpper() &middot; @Model.Year</div>
+            <h1>@Model.DisplayName</h1>
+            <div class="la-detail__price">@Model.FormattedPrice</div>
+
+            <div class="la-vehicle-card__specs la-detail__specs">
+                <span class="la-spec">&#128338; @Model.FormattedMileage</span>
+                <span class="la-spec">&#9981; @Model.FuelType</span>
+                <span class="la-spec">&#9881; @Model.Transmission</span>
+            </div>
+
+            <a class="la-btn la-btn--dark" asp-controller="Home" asp-action="Contact">Contact an Advisor</a>
+            <a class="la-link-arrow la-detail__back" asp-controller="Home" asp-action="Vehicles">&larr; Back to all vehicles</a>
+        </div>
+    </div>
+</section> *@
+
+@model CarViewModel
+@{
+    ViewData["Title"] = Model.DisplayName;
+    // bool isAdmin = User.Identity?.IsAuthenticated == true;
+}
+
+<section class="la-section">
+    <div class="la-container la-detail">
+        <div class="la-detail__image" style="background-image:url('@Model.FullImageUrl')"></div>
+        <div class="la-detail__info">
+            @* <span class="la-pill @Model.StatusCssClass">@Model.StatusLabel</span> *@
+            <span class="la-pill la-pill--available">@(Model.IsAvailable ? "Available" : "Sold")</span>
+            <div class="la-vehicle-card__meta">@Model.Make.ToUpper() &middot; @Model.Year</div>
+            <h1>@Model.DisplayName</h1>
+            <div class="la-detail__price">@Model.FormattedPrice</div>
+
+            <div class="la-vehicle-card__specs la-detail__specs">
+                <span class="la-spec">&#128338; @Model.FormattedMileage</span>
+                <span class="la-spec">&#9981; @Model.FuelType</span>
+                <span class="la-spec">&#9881; @Model.Transmission</span>
+            </div>
+
+            <a class="la-btn la-btn--dark" asp-controller="Home" asp-action="Contact" asp-route-vehicleId="@Model.Id">
+                Contact an Advisor
+            </a>
+
+            @* Admin actions — only visible when logged in *@
+            @* @if (isAdmin)
+            {
+                <div class="la-detail__admin-actions">
+                    <a class="la-btn la-btn--primary"
+                       asp-controller="Admin"
+                       asp-action="EditCar"
+                       asp-route-id="@Model.Id">
+                        &#9998; Edit Vehicle
+                    </a>
+
+                    <form asp-controller="Admin"
+                          asp-action="DeleteCar"
+                          asp-route-id="@Model.Id"
+                          method="post"
+                          class="la-inline-form"
+                          onsubmit="return confirm('Are you sure you want to delete @Model.DisplayName?');">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="la-btn la-btn--danger">
+                            &#128465; Delete Vehicle
+                        </button>
+                    </form>
+                </div>
+            } *@
+
+            <div class="la-detail__admin-actions">
+                <a class="la-btn la-btn--primary"
+                   asp-controller="Admin"
+                   asp-action="EditCar"
+                   asp-route-id="@Model.Id">
+                    &#9998; Edit Vehicle
+                </a>
+
+                <form asp-controller="Admin"
+                      asp-action="DeleteCar"
+                      asp-route-id="@Model.Id"
+                      method="post"
+                      class="la-inline-form"
+                      onsubmit="return confirm('Are you sure you want to delete @Model.DisplayName?');">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="la-btn la-btn--danger">
+                        &#128465; Delete Vehicle
+                    </button>
+                </form>
+            </div>
+
+            <a class="la-link-arrow la-detail__back" asp-controller="Home" asp-action="Vehicles">
+                &larr; Back to all vehicles
+            </a>
+        </div>
+    </div>
+</section>
+

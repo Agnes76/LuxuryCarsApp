@@ -1,0 +1,105 @@
+﻿@model List<CarViewModel>
+@{
+    ViewData["Title"] = "All Cars";
+}
+
+<section class="la-page-hero">
+    <div class="la-container">
+        <span class="la-eyebrow">OUR COLLECTION</span>
+        <h1 class="la-page-hero__title">Available Vehicles</h1>
+        <p class="la-page-hero__subtitle">@Model.Count vehicle@(Model.Count == 1 ? "" : "s") found</p>
+    </div>
+</section>
+
+<section class="la-section la-section--tight">
+    <div class="la-container">
+        <button type="button" class="la-filters-toggle" id="filtersToggle" aria-expanded="false" aria-controls="filtersPanel">
+            <span class="la-filters-toggle__icon">&#9660;</span> Filters
+        </button>
+
+        <form class="la-filters-panel" id="filtersPanel" asp-controller="Home" asp-action="Vehicles" method="get">
+            <div class="la-filters-panel__grid">
+                <div class="la-form__row">
+                    <label>Search</label>
+                    <input type="text" name="searchTerm" placeholder="Search by brand, model..." value="SearchTerm" />
+                </div>
+                <div class="la-form__row">
+                    <label>Brand</label>
+                    <select name="brand">
+                        @* <option selected="@(Model.Brand == "All")" value="All">All Brands</option>
+                        @foreach (var b in Model.AvailableBrands)
+                        {
+                            <option selected="@(Model.Brand == b)" value="@b">@b</option>
+                        } *@
+                    </select>
+                </div>
+                <div class="la-form__row">
+                    <label>Status</label>
+                    <select name="status">
+                        <option selected="Status == "All"" value="All">All Statuses</option>
+                        <option selected="Status == "Available"" value="Available">Available</option>
+                        <option selected="Status == "Reserved"" value="Reserved">Reserved</option>
+                        <option selected="Status == "Sold"" value="Sold">Sold</option>
+                    </select>
+                </div>
+                <div class="la-form__row">
+                    <label>Max Price</label>
+                    <input type="number" name="maxPrice" placeholder="No limit" value="MaxPrice" min="0" step="1000" />
+                </div>
+            </div>
+            <div class="la-filters-panel__actions">
+                <button type="submit" class="la-btn la-btn--primary">Apply Filters</button>
+                <a class="la-btn la-btn--ghost" asp-controller="Home" asp-action="Vehicles">Clear</a>
+            </div>
+        </form>
+
+        @if (!Model.Any())
+        {
+            <p class="la-empty">No vehicles matched your search. Try a different brand, status, or keyword.</p>
+        }
+        else
+        {
+            <div class="la-vehicle-grid la-vehicle-grid--top">
+                @foreach (var car in Model)
+                {
+                    <div class="la-vehicle-card">
+                        <div class="la-vehicle-card__image" style="background-image:url('@car.FullImageUrl')">
+                            <span class="la-pill la-pill--available">@(car.IsAvailable ? "Available" : "Sold")</span>
+                            <button class="la-heart" aria-label="Save vehicle">&#9825;</button>
+                        </div>
+                        <div class="la-vehicle-card__body">
+                            <div class="la-vehicle-card__meta">@car.Make.ToUpper() &middot; @car.Year</div>
+                            <h3 class="la-vehicle-card__name">@car.DisplayName</h3>
+                            <div class="la-vehicle-card__price">@car.FormattedPrice</div>
+
+                            <div class="la-vehicle-card__specs">
+                                <span class="la-spec">&#128338; @car.FormattedMileage</span>
+                                <span class="la-spec">&#9981; @car.FuelType</span>
+                                <span class="la-spec">&#9881; @car.Transmission</span>
+                            </div>
+
+                            <a class="la-btn la-btn--primary la-btn--block" asp-controller="Home" asp-action="Details" asp-route-id="@car.Id">View Details</a>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var toggle = document.getElementById('filtersToggle');
+            var panel = document.getElementById('filtersPanel');
+            if (toggle && panel) {
+                toggle.addEventListener('click', function () {
+                    var isOpen = panel.classList.toggle('open');
+                    toggle.setAttribute('aria-expanded', isOpen);
+                });
+            }
+        });
+    </script>
+}
+
+

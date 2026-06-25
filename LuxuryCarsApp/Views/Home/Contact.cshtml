@@ -1,0 +1,96 @@
+﻿@model InquiryFormViewModel
+@{
+    ViewData["Title"] = "Contact";
+    bool showSuccess = TempData["SuccessMessage"] != null;
+}
+
+<section class="la-section">
+    <div class="la-container">
+        <div class="la-inquiry-hero">
+            <span class="la-eyebrow la-eyebrow--accent">GET IN TOUCH</span>
+            <h1 class="la-section__title la-section__title--light">Let us Find Your Perfect Vehicle</h1>
+            <p class="la-inquiry-hero__subtitle">Submit your inquiry and a dedicated advisor will respond within 2 business hours with personalized options.</p>
+
+            @* @if (Model.SelectedVehicle != null)
+            {
+                <div class="la-inquiry-vehicle">
+                    <span class="la-inquiry-vehicle__label">Enquiring about</span>
+                    <div class="la-inquiry-vehicle__image" style="background-image:url('@Model.SelectedVehicle.ImageUrl')"></div>
+                    <div class="la-inquiry-vehicle__name">DisplayName</div>
+                    <div class="la-inquiry-vehicle__price">FormattedPrice</div>
+                </div>
+            } *@
+
+            <div class="la-inquiry-contact">
+                <div>&#128222; +1 (555) 000-1234</div>
+                <div>&#9993; sales@luxuryauto.com</div>
+                <div>&#128205; 8500 Luxury Drive, Beverly Hills, CA</div>
+                <div>&#128340; Mon&ndash;Sat: 9am&ndash;7pm</div>
+            </div>
+        </div>
+
+        <div class="la-inquiry-form-card">
+            <h2 class="la-inquiry-form-card__title">Inquiry Form</h2>
+
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="la-alert la-alert--success">@TempData["SuccessMessage"]</div>
+            }
+
+            <form class="la-form" asp-controller="Home" asp-action="Contact" method="post">
+                @Html.AntiForgeryToken()
+                <input type="hidden" asp-for="VehicleId" />
+
+                <div class="la-form__grid">
+                    <div class="la-form__row">
+                        <label asp-for="FullName">Full Name <span class="la-required">*</span></label>
+                        <input asp-for="FullName" placeholder="James Thornton" />
+                        <span asp-validation-for="FullName" class="la-field-error"></span>
+                    </div>
+                    <div class="la-form__row">
+                        <label asp-for="Email">Email Address <span class="la-required">*</span></label>
+                        <input asp-for="Email" type="email" placeholder="james@email.com" />
+                        <span asp-validation-for="Email" class="la-field-error"></span>
+                    </div>
+                    <div class="la-form__row">
+                        <label asp-for="Phone">Phone Number <span class="la-required">*</span></label>
+                        <input asp-for="Phone" placeholder="+1 (555) 000-0000" />
+                        <span asp-validation-for="Phone" class="la-field-error"></span>
+                    </div>
+                    <div class="la-form__row">
+                        <label asp-for="VehicleOfInterest">Vehicle of Interest <span class="la-required">*</span></label>
+                        <input asp-for="VehicleOfInterest" placeholder="Mercedes-Benz S-Class" />
+                        <span asp-validation-for="VehicleOfInterest" class="la-field-error"></span>
+                    </div>
+                </div>
+
+                <div class="la-form__row">
+                    <label asp-for="Message">Message <span class="la-required">*</span></label>
+                    <textarea asp-for="Message" rows="5" placeholder="Tell us about your requirements, preferred timeline, or any questions you have..."></textarea>
+                    <span asp-validation-for="Message" class="la-field-error"></span>
+                </div>
+
+                <div class="la-form__actions">
+                    <button type="submit" class="la-btn la-btn--primary">Submit Inquiry</button>
+                    <a class="la-btn la-btn--ghost" asp-controller="Home" asp-action="Index">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+@* Success Modal *@
+@if (showSuccess)
+{
+    <div class="la-modal-overlay" id="successModal">
+        <div class="la-modal">
+            <div class="la-modal__icon">&#10003;</div>
+            <h2 class="la-modal__title">Inquiry Submitted!</h2>
+            <p class="la-modal__message">Thank you! A dedicated advisor will respond within 2 business hours with personalized options.</p>
+            <div class="la-modal__actions">
+                <a class="la-btn la-btn--primary" asp-controller="Home" asp-action="Index">Browse Vehicles</a>
+                <a class="la-btn la-btn--ghost" asp-controller="Home" asp-action="Index">Back to Home</a>
+            </div>
+        </div>
+    </div>
+}

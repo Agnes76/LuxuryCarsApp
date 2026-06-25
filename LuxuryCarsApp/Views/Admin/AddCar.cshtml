@@ -1,0 +1,119 @@
+﻿@model CarFormViewModel
+@{
+    ViewData["Title"] = Model.Id.HasValue ? "Edit Vehicle" : "Add Car";
+    bool showSuccess = TempData["SuccessMessage"] != null;
+}
+
+<div class="la-admin-header la-admin-header--simple">
+    <a class="la-back-arrow" asp-controller="Admin" asp-action="Vehicles">&lsaquo;</a>
+    <div>
+        <h1>@(Model.Id.HasValue ? "Edit Vehicle" : "Add New Car")</h1>
+        <p>Fill in the details to @(Model.Id.HasValue ? "update this" : "add a") listing</p>
+    </div>
+</div>
+
+@* Hide form on success *@
+@if (!showSuccess)
+{
+    <form asp-controller="Admin" asp-action="@(Model.Id.HasValue ? "EditCar" : "AddCar")" method="post" class="la-admin-form" enctype="multipart/form-data">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="Id" />
+
+        <div class="la-admin-panel">
+            <h3 class="la-admin-panel__title">&#128663; Vehicle Information</h3>
+            <div class="la-form__grid">
+                <div class="la-form__row">
+                    <label asp-for="Make">Brand</label>
+                    <input asp-for="Make" placeholder="Mercedes-Benz" />
+                    <span asp-validation-for="Make" class="la-field-error"></span>
+                </div>
+                <div class="la-form__row">
+                    <label asp-for="CarModel">Model</label>
+                    <input asp-for="CarModel" placeholder="S500 4MATIC" />
+                    <span asp-validation-for="CarModel" class="la-field-error"></span>
+                </div>
+                <div class="la-form__row">
+                    <label asp-for="Year">Year</label>
+                    <input asp-for="Year" type="number" placeholder="2024" />
+                </div>
+                <div class="la-form__row">
+                    <label asp-for="Price">Price ($)</label>
+                    <input asp-for="Price" type="number" step="100" placeholder="114900" />
+                </div>
+                <div class="la-form__row">
+                    <label asp-for="Mileage">Mileage (mi)</label>
+                    <input asp-for="Mileage" type="number" placeholder="8200" />
+                </div>
+                <div class="la-form__row">
+                    <label asp-for="FuelType">Fuel Type</label>
+                    <select asp-for="FuelType">
+                        <option>Petrol</option>
+                        <option>Diesel</option>
+                        <option>Hybrid</option>
+                        <option>Electric</option>
+                    </select>
+                </div>
+                <div class="la-form__row">
+                    <label asp-for="Transmission">Transmission</label>
+                    <input asp-for="Transmission" placeholder="Automatic" />
+                </div>
+                <div class="la-form__row">
+                    <label asp-for="Engine">Engine</label>
+                    <input asp-for="Engine" placeholder="3.0L Inline-6 Turbo" />
+                </div>
+                <div class="la-form__row">
+                    <label asp-for="Color">Color</label>
+                    <input asp-for="Color" placeholder="Obsidian Black" />
+                </div>
+                <div class="la-form__row">
+                    <label asp-for="Status">Status</label>
+                    <select asp-for="Status">
+                        <option value="Available">Available</option>
+                        <option value="Reserved">Reserved</option>
+                        <option value="Sold">Sold</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="la-admin-panel">
+            <h3 class="la-admin-panel__title">&#128196; Description</h3>
+            <textarea asp-for="Description" rows="4" placeholder="Describe the vehicle's condition, features, history, and any notable highlights..."></textarea>
+        </div>
+
+        <div class="la-admin-panel">
+            <h3 class="la-admin-panel__title">&#11014; Media</h3>
+            <div class="la-upload-dropzone">
+                <div>&#11014;</div>
+                <div class="la-upload-dropzone__hint">PNG, JPG up to 10MB</div>
+                <label>Upload Cover Image</label>
+                <input type="file" name="file" accept="image/*" />
+            </div>
+            <div class="la-form__row la-form__row--spaced">
+                <label asp-for="ImageUrl">Image URL</label>
+                <input asp-for="ImageUrl" placeholder="https://..." />
+            </div>
+        </div>
+
+        <div class="la-admin-form__actions">
+            <button type="submit" class="la-btn la-btn--primary la-btn--block">&#128663; Save &amp; Publish</button>
+            <a class="la-btn la-btn--ghost la-btn--block" asp-controller="Admin" asp-action="Index">Cancel</a>
+        </div>
+    </form>
+}
+
+@* Success Modal *@
+@if (showSuccess)
+{
+    <div class="la-modal-overlay">
+        <div class="la-modal">
+            <div class="la-modal__icon">&#10003;</div>
+            <h2 class="la-modal__title">Vehicle Added!</h2>
+            <p class="la-modal__message">The new vehicle has been successfully added and published to the listing.</p>
+            <div class="la-modal__actions">
+                <a class="la-btn la-btn--primary" asp-controller="Admin" asp-action="AddCar">Add Another</a>
+                <a class="la-btn la-btn--ghost" asp-controller="Home" asp-action="GetAllCars">View All Vehicles</a>
+            </div>
+        </div>
+    </div>
+}

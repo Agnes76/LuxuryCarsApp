@@ -1,0 +1,89 @@
+﻿@model AdminDashboardViewModel
+@{
+    // Layout = "_AdminLayout";
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="la-admin-header">
+    <div>
+        <h1>Dashboard</h1>
+        <p>@DateTime.Now.ToString("dddd, MMMM d, yyyy")</p>
+    </div>
+    <div class="la-admin-header__actions">
+        <button class="la-icon-btn" aria-label="Notifications">
+            &#128276;
+            @if (Model.NewInquiriesToday > 0)
+            {
+                <span class="la-notif-badge">@Model.NewInquiriesToday</span>
+            }
+        </button>
+        <a class="la-btn la-btn--primary" asp-controller="Admin" asp-action="AddCar">&#43; Add Car</a>
+    </div>
+</div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="la-alert la-alert--success">@TempData["SuccessMessage"]</div>
+}
+
+<div class="la-admin-stats">
+    <div class="la-admin-stat-card">
+        <div class="la-admin-stat-card__head">
+            <span>Total Vehicles</span>
+            <span class="la-admin-stat-card__icon la-admin-stat-card__icon--blue">&#128663;</span>
+        </div>
+        <div class="la-admin-stat-card__value">@Model.TotalVehicles</div>
+        <div class="la-admin-stat-card__sub">@Model.AvailableVehicles available</div>
+    </div>
+    <div class="la-admin-stat-card">
+        <div class="la-admin-stat-card__head">
+            <span>Active Listings</span>
+            <span class="la-admin-stat-card__icon la-admin-stat-card__icon--green">&#128230;</span>
+        </div>
+        <div class="la-admin-stat-card__value">@Model.ActiveListings</div>
+        <div class="la-admin-stat-card__sub">@Model.ReservedVehicles reserved</div>
+    </div>
+    <div class="la-admin-stat-card">
+        <div class="la-admin-stat-card__head">
+            <span>Total Inquiries</span>
+            <span class="la-admin-stat-card__icon la-admin-stat-card__icon--orange">&#128172;</span>
+        </div>
+        <div class="la-admin-stat-card__value">@Model.TotalInquiries</div>
+        <div class="la-admin-stat-card__sub">@Model.NewInquiriesToday new today</div>
+    </div>
+    <div class="la-admin-stat-card">
+        <div class="la-admin-stat-card__head">
+            <span>Total Value</span>
+            <span class="la-admin-stat-card__icon la-admin-stat-card__icon--purple">&#128200;</span>
+        </div>
+        <div class="la-admin-stat-card__value">@($"${Model.TotalValue / 1_000_000m:0.0}M")</div>
+        <div class="la-admin-stat-card__sub">Active inventory</div>
+    </div>
+</div>
+
+<div class="la-admin-panel">
+    <div class="la-admin-panel__head">
+        <h2>Recent Inquiries</h2>
+        <a asp-controller="Admin" asp-action="Index">View all</a>
+    </div>
+    <table class="la-admin-table">
+        <thead>
+            <tr><th>Customer</th><th>Vehicle</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+            @foreach (var i in Model.RecentInquiries)
+            {
+                <tr>
+                    <td>
+                        <div class="la-admin-table__primary">@i.FullName</div>
+                        <div class="la-admin-table__secondary">@i.Email</div>
+                    </td>
+                    <td>@i.VehicleOfInterest</td>
+                    <td><span class="la-status-chip la-status-chip--@i.Status.ToLower()">@i.Status</span></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+
