@@ -66,7 +66,7 @@ namespace LuxuryCarsApp.Services.Implementations
             var htpClient = _httpService.CreateClient();
             var url = $"api/Car{id}";
 
-            var req = new HttpRequestMessage(HttpMethod.Delete, $"https://luxurycarsapi-e5ddc6fzbxghg9h5.uaenorth-01.azurewebsites.net/api/Carhttps://luxurycarsapi-e5ddc6fzbxghg9h5.uaenorth-01.azurewebsites.net/api/Car/{id}");
+            var req = new HttpRequestMessage(HttpMethod.Delete, $"https://luxurycarsapi-e5ddc6fzbxghg9h5.uaenorth-01.azurewebsites.net/api/Car/{id}");
 
             var httpResponse = await htpClient.SendAsync(req);
             var stringRes = await httpResponse.Content.ReadAsStringAsync();

@@ -17,7 +17,7 @@
 {
     <form asp-controller="Admin" asp-action="Edit" method="post" class="la-admin-form" enctype="multipart/form-data">
         @Html.AntiForgeryToken()
-        <input asp-for="Id" />
+        <input type="hidden" asp-for="Id" />
 
         <div class="la-admin-panel">
             <h3 class="la-admin-panel__title">&#128663; Vehicle Information</h3>

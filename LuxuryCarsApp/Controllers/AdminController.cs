@@ -153,11 +153,12 @@ namespace LuxuryCarsApp.Controllers
         // POST: AdminController1/Delete/5
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Delete(int id, IFormCollection collection)
+        public async Task<ActionResult> DeleteCar(int id, IFormCollection collection)
         {
             try
             {
-                return RedirectToAction(nameof(Index));
+                await _carService.DeleteCar(id);
+                return RedirectToAction(nameof(HomeController.GetAllCars), "Home");
             }
             catch
             {
